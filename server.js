@@ -5,7 +5,7 @@ const questions=[{"category": "Christmas Classics", "q": "In 'The Twelve Days of
 const roundPoints=[100,150,200,250,300],speedBonus=50;
 function code(){return crypto.randomBytes(3).toString("hex").toUpperCase()}
 function pub(r){const q=(r.status==="question"||r.status==="reveal")?questions[r.order[r.round]]:null;
-return {code:r.code,hostId:r.hostId,status:r.status,players:[...r.players.values()].map(p=>({id:p.id,name:p.name,score:p.score,connected:p.connected})),
+return {code:r.code,hostId:r.hostId,status:r.status,players:[...r.players.values()].map(p=>({id:p.id,name:p.name,score:p.score,connected:p.connected,answered:r.status==="question"&&p.answers[r.round]!==undefined,answerIndex:r.status==="question"?(p.answers[r.round]??null):null})),
 round:r.round,roundNumber:Math.floor(r.round/5)+1,questionInRound:r.round%5+1,total:25,question:r.status==="question"&&q?{category:q.category,q:q.q,a:q.a,basePoints:roundPoints[Math.floor(r.round/5)],speedBonus}:null,
 reveal:r.status==="reveal"&&q?{correct:q.correct,why:q.why,basePoints:roundPoints[Math.floor(r.round/5)],firstCorrect:r.firstCorrectName,speedBonus}:null,
 answers:r.status==="reveal"?[...r.players.values()].map(p=>({name:p.name,answer:p.answers[r.round]??null,score:p.score,baseEarned:p.roundAwards[r.round]?.base||0,bonusEarned:p.roundAwards[r.round]?.bonus||0})):[]};}
